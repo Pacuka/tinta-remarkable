@@ -5,7 +5,7 @@ háttérprogram), a [Tinta](https://tinta.pacuka.hu) kistestvére.
 
 ## Állapot
 
-**Igazi tableten fut** (rM2 3.29.1.0, AppLoad 0.6.0-r1).
+**Igazi tableten, igazi KRÉTA-fiókkal használjuk** (rM2 3.29.1.0, AppLoad 0.6.0-r1).
 
 | Rész | Állapot |
 |---|---|
@@ -39,25 +39,26 @@ A `STATE=fájl.json make preview` a szerver nélkül, egy mentett állapotból r
 
 A mini kamu belépése: iskola `teszt`, felhasználónév `diak`, jelszó `kamu`.
 
-## Első próba a tableten
+## Telepítés a tabletre
 
-Először nézd meg, hogy a firmware-hez van-e AppLoad + XOVI. A tablet USB-n `10.11.99.1`.
+Kell hozzá AppLoad + XOVI a tableten; nézd meg, hogy a firmware-edhez van-e. A tablet USB-n `10.11.99.1`.
 
 ```
 make rm
 scp -r dist/tinta root@10.11.99.1:/home/root/xovi/exthome/appload/
+```
+
+Utána az AppLoadból indítsd a Tintát, és lépj be a saját KRÉTA-adataiddal (iskola, felhasználónév, jelszó).
+
+### Próba a tableten a mini kamuval
+
+```
 ssh -R 8765:127.0.0.1:8765 root@10.11.99.1        # a mini kamu elérhető a tabletről
 /home/root/xovi/exthome/appload/tinta/backend/entry dev-fake http://127.0.0.1:8765
 ```
 
-Utána az AppLoadból indítsd a Tintát, és lépj be a mini kamu adataival (`teszt` / `diak` / `kamu`). A kitalált
-adatoknak kell megjelenniük. A valódi KRÉTA-ra az `entry dev-fake off` állítja vissza. Ezt kell megnézni:
-
-- [ ] Elindul-e, és megjönnek-e az adatok
-- [ ] Olvasható-e a betűméret, nem szellemképes-e a fülváltás
-- [ ] Bezáráskor leáll-e a háttérprogram (`terminate()`)
-- [ ] Kényelmes-e a saját billentyűzet tollal és ujjal, nem szellemképes-e gépelés közben
-- [ ] Van-e a tableten CA-tanúsítvány a HTTPS-hez (a valódi KRÉTA-hoz kell)
+Ilyenkor a mini kamu adataival lehet belépni (`teszt` / `diak` / `kamu`). A valódi KRÉTA-ra az
+`entry dev-fake off` állítja vissza.
 
 ## Kijelentkezés
 
@@ -69,12 +70,10 @@ másik oldalán. A kijelentkezés azonnal törli a belépést és a mentett adat
 
 A felület Outfit betűt használ, a `ui/fonts/` mappában, SIL OFL licenccel (`ui/fonts/OFL.txt`).
 
-## Ami a valódi KRÉTA-hoz még hiányzik
+## Ha nem sikerül a belépés
 
-- A belépés a KRÉTA webes belépőoldalát tölti ki (`backend/login.go`). A mezőnevek (`UserName`, `Password`,
-  `InstituteCode`, `__RequestVerificationToken`) a hivatalos oldal szerint készültek, éles fiókkal nincs kipróbálva.
-  Ha a KRÉTA captchát kér vagy átírja az oldalt, a belépés „Hibás iskola, felhasználónév vagy jelszó” hibát ad.
-- Az A/B hét és az órarend valódi adatokon nincs kipróbálva a tableten.
+A belépés a KRÉTA webes belépőoldalát tölti ki (`backend/login.go`). Ha a KRÉTA captchát kér vagy átírja az
+oldalt, a belépés „Hibás iskola, felhasználónév vagy jelszó” hibát ad, akkor is, ha az adatok jók.
 
 ## Hogyan épül fel
 
