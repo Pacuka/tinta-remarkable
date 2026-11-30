@@ -127,8 +127,8 @@ Később: feljegyzések, üzenetek olvasása, faliújság. Szülői fiók nem le
 
 ## Köszönet
 
-A tableten futó változatot, a tabletes belépést és az igazi rM2-n végzett próbákat egy barátom készítette.
-Köszönöm!
+A tableten futó változatot, a tabletes belépést és az igazi rM2-n végzett próbákat
+[Roli4441](https://github.com/Roli4441) készítette. Köszönöm!
 
 ## AI
 
